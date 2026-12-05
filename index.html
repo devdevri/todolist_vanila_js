@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .checkbox:checked + .listTugas {
+      text-decoration: line-through;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <form id="formTodo">
+    <p id="information"></p>
+    <input id="inputTodo" type="text" placeholder="Masukkan Tugas Baru">
+    <button type="submit">Tambah</button>
+  </form>
+  <div>
+    <ul id="list"></ul>
+    <p id="pesan"></p>
+  </div>
+  <script src="index.js"></script>
+  
+</body>
+</html>
