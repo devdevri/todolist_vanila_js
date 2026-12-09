@@ -206,60 +206,117 @@
 /* end checkbox */
 
 
-/*Start Button */
-button {
-  display: inline-flex;
+/*Start Button submit */
+.btn-submit {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  background-color: #ff00b7;
+  padding: 1em 2em;
+  border: none;
+  border-radius: .6rem;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.btn-submit span:not(:nth-child(6)) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 30px;
+  width: 30px;
+  background-color: #cbfe00;
+  border-radius: 50%;
+  transition: .6s ease;
+}
+
+.btn-submit span:nth-child(6) {
+  position: relative;
+}
+
+.btn-submit span:nth-child(1) {
+  transform: translate(-3.3em, -4em);
+}
+
+.btn-submit span:nth-child(2) {
+  transform: translate(-6em, 1.3em);
+}
+
+.btn-submit span:nth-child(3) {
+  transform: translate(-.2em, 1.8em);
+}
+
+.btn-submit span:nth-child(4) {
+  transform: translate(3.5em, 1.4em);
+}
+
+.btn-submit span:nth-child(5) {
+  transform: translate(3.5em, -3.8em);
+}
+
+.btn-submit:hover span:not(:nth-child(6)) {
+  transform: translate(-50%, -50%) scale(4);
+  transition: 1.5s ease;    
+
+} 
+
+/* End Button submit */ 
+.btn-delete {
+  position: relative;
+  width: 150px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border: 1px solid #cc0000;
+  background-color: #e50000;
+  overflow: hidden;
+}
+
+.btn-delete, .button__icon, .button__text {
+  transition: all 0.3s;
+}
+
+.btn-delete .button__text {
+  transform: translateX(35px);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-delete .button__icon {
+  position: absolute;
+  transform: translateX(109px);
+  height: 100%;
+  width: 39px;
+  background-color: #cc0000;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 0 10px;
-  color: #e53935;
-  cursor: pointer;
-  border: solid 2px black;
-  letter-spacing: 1px;
-  font-weight: 600;
-  font-size: 12px;
-  background-color: hsl(49deg 98% 60%);
-  border-radius: 50px;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.5s ease;
 }
 
-button:active {
-  transform: scale(0.2);
-  transition: all 100ms ease;
+.btn-delete .svg {
+  width: 20px;
 }
 
-button svg {
-  transition: all 0.5s ease;
-  z-index: 2;
+.btn-delete:hover {
+  background: #cc0000;
 }
 
-.play {
-  transition: all 0.5s ease;
-  transition-delay: 300ms;
+.btn-delete:hover .button__text {
+  color: transparent;
 }
 
-button:hover svg {
-  transform: scale(3) translate(50%);
+.btn-delete:hover .button__icon {
+  width: 148px;
+  transform: translateX(0);
 }
 
-.now {
-  position: absolute;
-  left: 0;
-  transform: translateX(-100%);
-  transition: all 0.5s ease;
-  z-index: 2;
+.btn-delete:active .button__icon {
+  background-color: #b20000;
 }
 
-button:hover .now {
-  transform: translateX(10px);
-  transition-delay: 300ms;
+.btn-delete:active {
+  border: 1px solid #b20000;
 }
-
-button:hover .play {
-  transform: translateX(200%);
-  transition-delay: 300ms;
-}
-/* End Button */
