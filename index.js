@@ -25,6 +25,9 @@ function viewTodo() {
   daftarTugas.forEach((item) => {
     const fragment = document.createDocumentFragment();
 
+    const spanWrapper = document.createElement("span");
+    spanWrapper.className = "list-wrapper";
+
     const li = document.createElement("li");
     li.className = "checkbox-container";
 
@@ -77,18 +80,34 @@ function viewTodo() {
     label.append(checkBox, span);
     //Selesai-checkBox
 
-    // button
+    const allBtnSvg = (tag) =>
+      document.createElementNS("http://www.w3.org/2000/svg", tag);
+
+    // button edit
     const buttonUpdate = document.createElement("button");
     buttonUpdate.type = "button";
-    buttonUpdate.className = "update";
+    buttonUpdate.className = "btn-update";
     buttonUpdate.dataset.id = item.id;
     buttonUpdate.textContent = "edit";
 
+    const svgBtnUpadate = allBtnSvg("svg");
+    svgBtnUpadate.classList.add("svg-btn-update");
+    svgBtnUpadate.setAttribute("viewBox", "0 0 512 512");
+
+    const btnUpdatePath = allBtnSvg("path");
+    btnUpdatePath.setAttribute(
+      "d",
+      "M410.3 231l11.3-11.3-33.9-33.9-62.1-62.1L291.7 89.8l-11.3 11.3-22.6 22.6L58.6 322.9c-10.4 10.4-18 23.3-22.2 37.4L1 480.7c-2.5 8.4-.2 17.5 6.1 23.7s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L387.7 253.7 410.3 231zM160 399.4l-9.1 22.7c-4 3.1-8.5 5.4-13.3 6.9L59.4 452l23-78.1c1.4-4.9 3.8-9.4 6.9-13.3l22.7-9.1v32c0 8.8 7.2 16 16 16h32zM362.7 18.7L348.3 33.2 325.7 55.8 314.3 67.1l33.9 33.9 62.1 62.1 33.9 33.9 11.3-11.3 22.6-22.6 14.5-14.5c25-25 25-65.5 0-90.5L453.3 18.7c-25-25-65.5-25-90.5 0zm-47.4 168l-144 144c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l144-144c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z",
+    );
+
+    svgBtnUpadate.appendChild(btnUpdatePath);
+    buttonUpdate.appendChild(svgBtnUpadate);
+
+    // button delete
     const buttonDelete = document.createElement("button");
     buttonDelete.type = "button";
     buttonDelete.className = "btn-delete";
     buttonDelete.dataset.id = item.id;
-    buttonDelete.textContent = "hapus";
 
     const btnspan = document.createElement("span");
     btnspan.className = "button__text";
@@ -97,28 +116,35 @@ function viewTodo() {
     const btnspans = document.createElement("span");
     btnspans.className = "button__icon";
 
-    const allBtnDeleteSvg = (tag) =>
-      document.createElementNS("http://www.w3.org/2000/svg", tag);
-
-    const btnSvg = allBtnDeleteSvg("svg");
+    const btnSvg = allBtnSvg("svg");
     btnSvg.classList.add("svg");
     btnSvg.setAttribute("width", "512");
     btnSvg.setAttribute("height", "512");
     btnSvg.setAttribute("viewBox", "0 0 512 512");
 
-    const title = allBtnDeleteSvg("title");
+    const title = allBtnSvg("title");
 
-    const btnDeletePath = allBtnDeleteSvg("path");
-    btnDeletePath.setAttribute(
+    const btnDeletePathOne = allBtnSvg("path");
+    btnDeletePathOne.setAttribute(
       "d",
       "M112,112l20,320c.95,18.49,14.4,32,32,32H348c17.67,0,30.87-13.51,32-32l20-320",
     );
-    btnDeletePath.setAttribute(
+    btnDeletePathOne.setAttribute(
       "style",
       "fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px",
     );
 
-    const lineOne = allBtnDeleteSvg("line");
+    const btnDeletePathTwo = allBtnSvg("path");
+    btnDeletePathTwo.setAttribute(
+      "d",
+      "M192,112V72h0a23.93,23.93,0,0,1,24-24h80a23.93,23.93,0,0,1,24,24h0v40",
+    );
+    btnDeletePathTwo.setAttribute(
+      "style",
+      "fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px",
+    );
+
+    const lineOne = allBtnSvg("line");
     lineOne.setAttribute(
       "style",
       "fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px",
@@ -128,7 +154,7 @@ function viewTodo() {
     lineOne.setAttribute("y1", "176");
     lineOne.setAttribute("y2", "400");
 
-    const lineTwo = allBtnDeleteSvg("line");
+    const lineTwo = allBtnSvg("line");
     lineTwo.setAttribute(
       "style",
       "fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px",
@@ -138,7 +164,7 @@ function viewTodo() {
     lineTwo.setAttribute("y1", "176");
     lineTwo.setAttribute("y2", "400");
 
-    const lineThree = allBtnDeleteSvg("line");
+    const lineThree = allBtnSvg("line");
     lineThree.setAttribute(
       "style",
       "fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px",
@@ -148,10 +174,20 @@ function viewTodo() {
     lineThree.setAttribute("y1", "176");
     lineThree.setAttribute("y2", "400");
 
+    btnSvg.append(
+      title,
+      btnDeletePathOne,
+      lineOne,
+      btnDeletePathTwo,
+      lineTwo,
+      lineThree,
+    );
+    btnspans.append(btnSvg);
+    buttonDelete.append(btnspan, btnspans);
+    spanWrapper.append(buttonDelete, buttonUpdate);
+
     // TAMBAHKAN KEDALAM TAG MASING-MASING
-
-    li.append(input, label, " ", buttonUpdate, " ", buttonDelete);
-
+    li.append(input, label, spanWrapper);
     fragment.appendChild(li);
     list.appendChild(fragment);
   });
@@ -172,11 +208,12 @@ list.addEventListener("change", function (e) {
 
 let idUpdate = null;
 list.addEventListener("click", function (e) {
-  const btnUpdate = e.target.classList.contains("update");
-  const btnDelete = e.target.classList.contains("btn-delete");
+  const btnUpdate = e.target.closest(".btn-update");
+  const btnDelete = e.target.closest(".btn-delete");
   if (btnDelete) {
     e.preventDefault();
-    const btnId = e.target.dataset.id;
+    if (idUpdate !== null) return;
+    const btnId = e.target.dataset.id
     const btnFindIndex = daftarTugas.findIndex(
       (item) => String(item.id) === btnId,
     );
@@ -190,9 +227,10 @@ list.addEventListener("click", function (e) {
       viewTodo();
     }
   }
+  
   if (btnUpdate) {
     e.preventDefault();
-    const btnUpdateId = e.target.dataset.id;
+    const btnUpdateId = e.target.dataset.id
     const findIndexUpdateBtn = daftarTugas.find(
       (item) => String(item.id) === btnUpdateId,
     );

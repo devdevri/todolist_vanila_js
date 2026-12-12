@@ -4,6 +4,16 @@
   box-sizing: border-box;
 }
 
+.list-wrapper {
+  display: flex;
+  gap: 5px;
+  padding: 7px;
+}
+
+.container-list {
+  margin-top: 25px;
+}
+
 #list {
   height: 350px;
   overflow-y: auto;
@@ -30,6 +40,14 @@
   border-radius: 12px;
   background: white;
   justify-items: center;
+}
+
+#formTodo{
+  display: flex;
+  justify-content: center;
+  align-items: center;    
+  gap: 10px;
+
 }
 
 .checkbox-container {
@@ -212,12 +230,13 @@
   font-weight: bold;
   color: rgb(255, 255, 255);
   background-color: #ff00b7;
-  padding: 1em 2em;
   border: none;
   border-radius: .6rem;
   position: relative;
   cursor: pointer;
   overflow: hidden;
+  height: 25px;
+  width: 80px;
 }
 
 .btn-submit span:not(:nth-child(6)) {
@@ -261,28 +280,31 @@
   transition: 1.5s ease;    
 
 } 
-
 /* End Button submit */ 
+
+/* start btn-Delete */
 .btn-delete {
   position: relative;
-  width: 150px;
-  height: 40px;
+  width: 80px;
+  height: 25px;
   cursor: pointer;
   display: flex;
   align-items: center;
   border: 1px solid #cc0000;
   background-color: #e50000;
   overflow: hidden;
+  border-radius: 15;
+  border-radius: 4px;
 }
 
 .btn-delete, .button__icon, .button__text {
-  transition: all 0.3s;
+  transition: all 0.5s;
 }
 
 .btn-delete .button__text {
-  transform: translateX(35px);
+  transform: translateX(20px);
   color: #fff;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .btn-delete .button__icon {
@@ -297,7 +319,7 @@
 }
 
 .btn-delete .svg {
-  width: 20px;
+  width: 15px;
 }
 
 .btn-delete:hover {
@@ -309,7 +331,7 @@
 }
 
 .btn-delete:hover .button__icon {
-  width: 148px;
+  width: 80px;
   transform: translateX(0);
 }
 
@@ -319,4 +341,75 @@
 
 .btn-delete:active {
   border: 1px solid #b20000;
+}
+/* end btn-delete */
+
+
+/* start btn-update */
+.btn-update {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 80px;
+  height: 25px;
+  border: none;
+  padding: 0px 20px;
+  background-color: rgb(168, 38, 255);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition-duration: .3s;
+}
+
+.svg-btn-update {
+  width: 13px;
+  position: absolute;
+  right: 0;
+  margin-right: 20px;
+  fill: white;
+  transition-duration: .3s;
+}
+
+.btn-update:hover {
+  color: transparent;
+}
+
+.btn-update:hover svg {
+  right: 43%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  transition-duration: .3s;
+}
+.btn-update:active {
+  transform: translate(3px , 3px);
+  transition-duration: .3s;
+  box-shadow: 2px 2px 0px rgb(140, 32, 212);
+}
+
+/*start input todo */
+#inputTodo {
+  width: 350px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-family: inherit;
+  box-shadow: 0 0 0 1px #ff00b7;
+  border: none;
+  border-radius: 25px;
+  background-color: #fcd0f1;
+  transition: all .3s;
+}
+
+#inputTodo::placeholder {
+  color: #aa9292;
+  font-size: 14px;
+}
+
+#inputTodo:focus {
+  outline: none;
+  box-shadow: 0 0 10px 1px #ff00b7;
+  border: none;
+  transition: all .3s;
 }
